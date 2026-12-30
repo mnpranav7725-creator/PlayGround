@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101a17">
+  <title>CHECKMATE — A kinetic chess arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Checkmate home"><span class="brand-mark">♞</span><span>CHECK<span class="brand-light">MATE</span></span></a>
+      <div class="top-meta"><span class="live-dot"></span><span>ARENA OPEN</span><span class="divider"></span><span>SEASON 01</span></div>
+      <button id="sound-toggle" class="icon-button" aria-label="Toggle sound" title="Toggle sound">♫</button>
+    </header>
+
+    <main class="layout">
+      <section class="arena-column" aria-label="Game arena">
+        <div class="arena-heading">
+          <div><div class="eyebrow">KINETIC CHESS · 1 PLAYER</div><h1>The long game.</h1></div>
+          <div class="round-pill"><span class="round-icon">◷</span><span>ROUND <b id="round-number">01</b></span></div>
+        </div>
+        <div class="score-strip">
+          <div class="team-score white-score"><span class="team-dot white-dot"></span><div><strong>IVORY</strong><small>YOU · 3 ORDERS</small></div><b class="score-number" id="white-score">00</b></div>
+          <div class="score-center"><span class="score-line"></span><span>VS</span><span class="score-line"></span></div>
+          <div class="team-score black-score"><b class="score-number" id="black-score">00</b><div><strong>ONYX</strong><small>AI · 3 ORDERS</small></div><span class="team-dot black-dot"></span></div>
+        </div>
+        <div class="board-frame">
+          <div class="goal-label goal-top"><span class="goal-marker">◆</span> ONYX KING ZONE <span class="goal-marker">◆</span></div>
+          <div class="canvas-wrap"><canvas id="arena" aria-label="Chess arena. Select your pieces and move to highlighted squares." role="application"></canvas><div id="toast" class="toast" aria-live="polite"></div></div>
+          <div class="goal-label goal-bottom"><span class="goal-marker">◆</span> IVORY KING ZONE <span class="goal-marker">◆</span></div>
+        </div>
+        <div class="board-legend"><span><i class="legend-square move-key"></i> LEGAL MOVE</span><span><i class="legend-square aim-key"></i> BALL IN RANGE</span><span><i class="legend-ball"></i> YOUR BALL</span><span class="coordinate-note">8 × 16 FIELD</span></div>
+      </section>
+
+      <aside class="side-column">
+        <section class="turn-card" id="turn-card">
+          <div class="turn-top"><span class="turn-label"><span class="live-dot"></span> YOUR TURN</span><span class="turn-timer" id="turn-timer">01:30</span></div>
+          <h2 id="turn-title">Make your move.</h2>
+          <p id="turn-copy">Move with purpose. Your three orders resolve before Onyx responds.</p>
+          <div class="orders-row"><span>ORDERS REMAINING</span><div class="order-pips" id="order-pips"><i class="filled"></i><i class="filled"></i><i class="filled"></i></div></div>
+          <button class="primary-button" id="end-turn"><span>END TURN</span><span class="button-arrow">↗</span></button>
+        </section>
+
+        <section class="control-card">
+          <div class="section-title"><span class="section-icon">⌖</span><h3>FIELD MANUAL</h3><span class="rule"></span></div>
+          <div class="manual-step"><span class="step-num">01</span><p><b>Choose a piece</b><br>Tap a piece, then a glowing square. Chess movement rules apply.</p></div>
+          <div class="manual-step"><span class="step-num">02</span><p><b>Set up the strike</b><br>Move beside your ball and <em>Kick ball</em> to aim at a tile.</p></div>
+          <div class="manual-step"><span class="step-num">03</span><p><b>Knock the king</b><br>Send your ball into the opposing king's weak point to win.</p></div>
+          <div class="manual-foot"><span class="manual-ball">●</span> Each side has its own ball. A hit knocks pieces down.</div>
+        </section>
+
+        <section class="selected-card" id="selected-card">
+          <div class="section-title"><span class="section-icon">♟</span><h3>IN PLAY</h3><span class="rule"></span></div>
+          <div class="piece-readout"><div class="piece-token" id="piece-token">—</div><div><b id="piece-name">Select a piece</b><small id="piece-detail">Your squad is ready.</small></div><span class="range-tag" id="range-tag">—</span></div>
+          <button class="kick-button" id="kick-button" disabled><span>◉</span> KICK BALL <small id="kick-hint">MOVE INTO RANGE</small></button>
+        </section>
+
+        <section class="feed-card">
+          <div class="feed-heading"><h3>ARENA FEED</h3><span class="feed-live">LIVE</span></div>
+          <div class="feed-list" id="feed-list" aria-live="polite"><div class="feed-item"><span class="feed-dot"></span><span>Both sides are on the field.</span><time>NOW</time></div><div class="feed-item"><span class="feed-dot gold"></span><span>Strike the enemy king to win.</span><time>RULE</time></div></div>
+        </section>
+        <button class="reset-button" id="new-game">↻ &nbsp; NEW MATCH</button>
+        <div class="side-note">A LITTLE CHESS. A LOT OF COLLISION.</div>
+      </aside>
+    </main>
+    <footer class="footer"><span>CHECKMATE <span class="footer-muted">· KINETIC CHESS</span></span><span>THINK AHEAD. HIT HARD.</span></footer>
+  </div>
+  <div class="modal-backdrop" id="result-modal" aria-hidden="true"><div class="result-card"><div class="result-kicker">MATCH COMPLETE</div><div class="result-icon" id="result-icon">♛</div><h2 id="result-title">King down.</h2><p id="result-copy">The arena belongs to you.</p><button class="primary-button" id="play-again"><span>PLAY AGAIN</span><span class="button-arrow">↗</span></button></div></div>
+  <script src="game.js"></script>
+</body>
+</html>
