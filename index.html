@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071b1c">
+  <title>Checkmate: Striker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Checkmate Striker home"><span class="brand-mark">✦</span><span>CHECKMATE <i>STRIKER</i></span></a>
+      <div class="match-state"><span class="live-dot"></span><span id="phaseLabel">KICKOFF · WHITE TO PLAY</span></div>
+      <button id="soundBtn" class="icon-btn" aria-label="Toggle sound" title="Toggle sound">♪</button>
+    </header>
+    <section class="game-layout">
+      <aside class="rail left-rail">
+        <div class="score-card">
+          <div class="score-head"><span class="team-dot white-dot"></span><span>IVORY</span><small>YOU</small></div>
+          <div class="score-line"><strong id="whiteScore">0</strong><span>—</span><strong id="blackScore">0</strong></div>
+          <div class="score-foot"><span>FIRST TO 3</span><span id="period">ROUND 01</span></div>
+        </div>
+        <div class="panel turn-panel">
+          <div class="panel-kicker">YOUR ORDERS <span id="movesCount">3 / 3</span></div>
+          <div class="pips" id="pips"><b></b><b></b><b></b></div>
+          <p id="statusText">Select a piece to see its chess moves.</p>
+          <div class="timer-track"><div id="timerBar"></div></div>
+          <div class="timer-label"><span>SIMULTANEOUS PHASE</span><b id="timerText">12.0s</b></div>
+        </div>
+        <div class="panel objective-panel">
+          <div class="panel-kicker">THE OBJECTIVE</div>
+          <div class="objective-icon">♔ <span>←</span> ⚽</div>
+          <p>Drive your <b>ivory ball</b> into the enemy king. First side to land <b>3 strikes</b> wins.</p>
+        </div>
+        <div class="mini-hint"><span>✦</span> Pieces move by their actual chess rules. Think two moves ahead.</div>
+      </aside>
+      <section class="field-wrap">
+        <div class="field-topline"><span><b>THE LONG GAME</b> <i>· 8 × 16 PITCH</i></span><span class="field-badge">⚡ LIVE PLAY</span></div>
+        <canvas id="game" aria-label="Chess football game board"></canvas>
+        <div class="field-bottomline"><span><b>WHITE BALL</b> goes for black king</span><span><b>BLACK BALL</b> goes for white king</span></div>
+      </section>
+      <aside class="rail right-rail">
+        <div class="panel roster-panel">
+          <div class="panel-kicker">THE LINEUP <span>16 A SIDE</span></div>
+          <div class="roster-row"><span class="roster-piece ivory">♖ ♘ ♗ ♕ ♔ ♗ ♘ ♖</span><b>IVORY</b></div>
+          <div class="roster-row"><span class="roster-piece onyx">♜ ♞ ♝ ♛ ♚ ♝ ♞ ♜</span><b>ONYX</b></div>
+          <div class="roster-divider"></div>
+          <div class="rule-row"><span class="rule-symbol">♙</span><span><b>CHESS MOVEMENT</b><small>Each piece obeys its own moves.</small></span></div>
+          <div class="rule-row"><span class="rule-symbol ball-white">●</span><span><b>3 MOVES PER PHASE</b><small>Your orders resolve alongside the bot.</small></span></div>
+          <div class="rule-row"><span class="rule-symbol">↗</span><span><b>STRIKE THE BALL</b><small>Move beside your ball to kick it.</small></span></div>
+          <div class="rule-row"><span class="rule-symbol danger">◈</span><span><b>EXPOSED BACK</b><small>Fast hits from behind knock pieces down.</small></span></div>
+        </div>
+        <div class="panel controls-panel">
+          <div class="panel-kicker">CONTROLS</div>
+          <p><kbd>CLICK</kbd> piece, then a <span class="legal-word">glowing tile</span> to move.</p>
+          <p><kbd>ESC</kbd> clear selection <span class="control-divider">·</span> <kbd>R</kbd> restart</p>
+        </div>
+        <button id="restartBtn" class="restart-btn"><span>↻</span> NEW MATCH</button>
+      </aside>
+    </section>
+    <footer class="footer"><span>READ THE BOARD. FIND THE ANGLE. FINISH THE KING.</span><span>BUILT FOR THE BEAUTIFUL GAME <i>✦</i></span></footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="resultOverlay" class="result-overlay hidden"><div class="result-card"><div class="result-kicker">FINAL WHISTLE</div><div id="resultTitle" class="result-title">IVORY WINS</div><p id="resultMessage">A perfect strike.</p><button id="playAgain">PLAY AGAIN ↗</button></div></div>
+  <script src="game.js"></script>
+</body>
+</html>
